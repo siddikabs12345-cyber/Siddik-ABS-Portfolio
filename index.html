@@ -120,7 +120,7 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
   const files=await response.json();
   const allowed=/\.(png|jpe?g|gif|webp|mp4|webm|mov)$/i;
   files.filter(file=>file.type==='file'&&allowed.test(file.name)).forEach(file=>{
-   const name=file.name.replace(/\.[^.]+$/,'').replace(/^(video|design|ai)[-_]/i,'').replace(/[-_]+/g,' ').replace(/\b\\w/g,c=>c.toUpperCase());
+   const name=file.name.replace(/\.[^.]+$/,'').replace(/^(video|design|ai)[-_]/i,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
    const type=/^video[-_]/i.test(file.name)||/\.(mp4|webm|mov)$/i.test(file.name)?'video':/^ai[-_]/i.test(file.name)?'ai':'design';
    const card=document.createElement('a');card.className='project reveal';card.dataset.type=type;card.dataset.title=name;card.href=file.download_url;card.target='_blank';card.rel='noopener noreferrer';
    const art=document.createElement('div');art.className='art';
