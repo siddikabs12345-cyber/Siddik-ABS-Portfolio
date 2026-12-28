@@ -127,15 +127,15 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
     const response=await fetch(api,{headers:{'Accept':'application/vnd.github+json'}});
     if(!response.ok) throw new Error('Portfolio files could not be read ('+response.status+')');
     const tree=await response.json();
-    const allowed=/\\.(png|jpe?g|webp|gif|avif|mp4|webm|mov|m4v)$/i;
+    const allowed=/\.(png|jpe?g|webp|gif|avif|mp4|webm|mov|m4v)$/i;
     const media=(tree.tree||[]).filter(item=>item.type==='blob'&&item.path.startsWith('portfolio/uploads/')&&allowed.test(item.path));
     media.sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true,sensitivity:'base'}));
     media.forEach(file=>{
       const parts=file.path.split('/');
       const category=parts.length>3?parts[2]:'creative-editing';
       const filename=parts[parts.length-1];
-      const isVideo=/\\.(mp4|webm|mov|m4v)$/i.test(filename);
-      const title=filename.replace(/\\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\\s+/g,' ').trim();
+      const isVideo=/\.(mp4|webm|mov|m4v)$/i.test(filename);
+      const title=filename.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();
       const src='https://raw.githubusercontent.com/siddikabs12345-cyber/Siddik-ABS-Portfolio/main/'+file.path.split('/').map(encodeURIComponent).join('/');
       const card=document.createElement('button');card.className='project reveal';card.type='button';
       card.dataset.type=isVideo?'video':category;card.dataset.title=title||'Uploaded project';
